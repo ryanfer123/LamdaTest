@@ -1,50 +1,43 @@
 # Amazon Test Automation Suite
 
-Automated test cases for Amazon.com using **Playwright** with **parallel execution** and **LambdaTest Cloud** integration.
+Automated test cases for Amazon.com using Playwright with parallel execution and LambdaTest Cloud integration.
 
-## 📋 Overview
+## Overview
 
-This project contains two automated test cases that:
-- Navigate to Amazon.com
-- Search for products (iPhone and Galaxy device)
-- Add products to cart
-- Extract and log product prices to console
-- Execute in parallel
+This project contains two test cases:
 
-### Test Cases
+- **Test Case 1:** Navigate to Amazon.com, search for iPhone, add to cart, and print price
+- **Test Case 2:** Navigate to Amazon.com, search for Galaxy device, add to cart, and print price
 
-**Test Case 1:** Search for iPhone, add to cart, and print price  
-**Test Case 2:** Search for Galaxy device, add to cart, and print price
+Both test cases run in parallel for optimized execution.
 
-## 🎯 Features
+## Features
 
-✅ **Parallel Execution** - Both tests run simultaneously  
-✅ **Multiple Browser Support** - Chrome, Firefox, Safari  
-✅ **LambdaTest Cloud Integration** - Run on cloud infrastructure  
-✅ **Comprehensive Logging** - Detailed console output with emojis  
-✅ **Screenshot on Failure** - Automatic screenshots for debugging  
-✅ **Video Recording** - Retain videos of failed tests  
-✅ **HTML Reports** - Beautiful test reports  
-✅ **Error Handling** - Robust error handling and retry logic  
+- Parallel execution of test cases
+- Cross-browser support (Chrome, Firefox, Safari)
+- LambdaTest Cloud integration
+- Automatic error screenshots and video recording
+- HTML and JSON test reports
+- Robust error handling and timeouts
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 - **Framework:** Playwright 1.40+
 - **Language:** JavaScript (Node.js)
-- **Parallel Runner:** Native Playwright workers + Concurrently
+- **Parallel Execution:** Native Playwright workers (2 workers)
 - **Cloud Platform:** LambdaTest
-- **Reporting:** HTML + JSON + JUnit XML
+- **Reporting:** HTML, JSON, JUnit XML
 
-## 📦 Installation
+## Prerequisites
 
-### Prerequisites
+- Node.js 16+ ([Download](https://nodejs.org/))
+- npm 8+
+- Git
+- LambdaTest account (for cloud testing)
 
-- **Node.js** 16+ ([Download](https://nodejs.org/))
-- **npm** 8+ (comes with Node.js)
-- **Git** ([Download](https://git-scm.com/))
-- **LambdaTest Account** ([Sign up free](https://accounts.lambdatest.com/register))
+## Installation
 
-### Step 1: Clone the Repository
+### Step 1: Clone Repository
 
 ```bash
 git clone https://github.com/ryanfer123/amazon-test-automation.git
@@ -57,379 +50,233 @@ cd amazon-test-automation
 npm install
 ```
 
-This will install:
-- `@playwright/test` - Test framework
-- `@lambdatest/playwright` - LambdaTest integration
-- `dotenv` - Environment variable management
-- `concurrently` - Parallel execution tool
-
 ### Step 3: Install Playwright Browsers
 
 ```bash
-npm run install
-# OR
 npx playwright install
 ```
 
-### Step 4: Configure LambdaTest Credentials
+### Step 4: Configure LambdaTest (Optional)
 
-1. Copy `.env.example` to `.env`:
-   ```bash
-   cp .env.example .env
-   ```
+To run tests on LambdaTest Cloud:
 
-2. Get your LambdaTest credentials:
-   - Go to [LambdaTest Dashboard](https://accounts.lambdatest.com/detail/profile)
-   - Copy your **Username**
-   - Go to Access Keys section and copy your **Access Key**
+```bash
+cp .env.example .env
+```
 
-3. Update `.env` file with your credentials:
-   ```
-   LAMBDATEST_USERNAME=your_username
-   LAMBDATEST_ACCESS_KEY=your_access_key
-   ```
+Edit `.env` and add your LambdaTest credentials:
+```
+LAMBDATEST_USERNAME=your_username
+LAMBDATEST_ACCESS_KEY=your_access_key
+```
 
-**⚠️ IMPORTANT:** Never commit `.env` file to GitHub. The `.gitignore` will prevent this.
+Get credentials from: https://accounts.lambdatest.com/detail/profile
 
-## 🚀 Running Tests
+## Running Tests
 
-### Option 1: Run Tests Locally (Recommended for Development)
+### Local Execution (Recommended)
 
-#### Run all tests in parallel
+Run both tests in parallel:
 ```bash
 npm run test:parallel
 ```
 
-#### Run in headed mode (see browser)
+Run in headed mode (see browser):
 ```bash
 npm run test:headed
 ```
 
-#### Run specific test
+Run specific test:
 ```bash
-npm run test:case1    # Run only iPhone test
-npm run test:case2    # Run only Galaxy test
+npm run test:case1    # iPhone test
+npm run test:case2    # Galaxy test
 ```
 
-#### Run with debug mode
+Run with debug mode:
 ```bash
 npm run test:debug
 ```
 
-#### Run on specific browser
-```bash
-npm run test:chrome    # Chromium only
-npm run test:firefox   # Firefox only
-npm run test:webkit    # Safari only
-```
-
-### Option 2: Run Tests on LambdaTest Cloud
-
-First, ensure your `.env` file has valid LambdaTest credentials.
+### LambdaTest Cloud Execution
 
 ```bash
 npm run test:lambdatest
 ```
 
-This will run both tests in parallel on LambdaTest cloud infrastructure.
-
-### Option 3: Run All Tests Concurrently (Sequential Execution)
+### Browser-Specific Tests
 
 ```bash
-npm run test:all
+npm run test:chrome    # Chromium
+npm run test:firefox   # Firefox
+npm run test:webkit    # Safari
 ```
 
-## 📊 Test Output
-
-When tests run, you'll see detailed console output:
-
-```
-============================================================
-TEST CASE 1: iPhone Search and Add to Cart
-============================================================
-⏰ Test Started at: 10:30:45 AM
-
-🌐 Navigating to Amazon.com...
-✓ Successfully navigated to Amazon.com
-
-🔍 Searching for: iPhone 15
-✓ Search results loaded for: iPhone 15
-
-📦 Extracting first product from search results...
-✓ Product Name: iPhone 15 Pro Max - 256GB
-✓ Product Price: $1,199.00
-
-🛒 Adding product to cart...
-✓ Product added to cart successfully
-
-🛍️  Cart Count: 1
-
-⏰ Test Completed at: 10:31:20 AM
-============================================================
-✅ TEST CASE 1 PASSED
-```
-
-## 📁 Project Structure
+## Project Structure
 
 ```
 amazon-test-automation/
 ├── tests/
 │   ├── test1.spec.js              # iPhone test case
-│   ├── test2.spec.js              # Galaxy device test case
+│   ├── test2.spec.js              # Galaxy test case
 │   ├── helpers/
-│   │   └── amazonHelper.js        # Reusable Amazon utilities
+│   │   └── amazonHelper.js        # Shared utility functions
 │   └── lambdatest-runner.js       # LambdaTest cloud runner
 ├── playwright.config.js            # Playwright configuration
 ├── package.json                    # Dependencies and scripts
-├── .env.example                    # Environment variables template
-├── .env                            # Local environment (not in git)
+├── .env.example                    # Environment template
 ├── .gitignore                      # Git ignore patterns
 └── README.md                       # This file
 ```
 
-## 🧪 Test Architecture
+## Configuration
 
-### AmazonHelper Utility Class
+### Playwright Settings (playwright.config.js)
 
-The `tests/helpers/amazonHelper.js` file contains reusable functions:
+- **Parallel Execution:** 2 workers
+- **Browsers:** Chrome, Firefox, Safari
+- **Timeout:** 120 seconds per test
+- **Retries:** 0 (2 in CI environment)
+- **Screenshots:** On failure
+- **Videos:** On failure
 
-```javascript
-// Navigate to Amazon
-await AmazonHelper.navigateToAmazon(page);
+### Environment Variables
 
-// Search for product
-await AmazonHelper.searchProduct(page, 'iPhone 15');
+Create `.env` file with LambdaTest credentials:
 
-// Get first product details
-const product = await AmazonHelper.getFirstProduct(page);
-// Returns: { name, price, element }
-
-// Add to cart
-await AmazonHelper.addToCart(page, product);
-
-// Get cart count
-const count = await AmazonHelper.getCartCount(page);
-
-// Complete flow (search + add to cart)
-const product = await AmazonHelper.searchAndAddToCart(page, 'iPhone 15');
+```
+LAMBDATEST_USERNAME=your_username
+LAMBDATEST_ACCESS_KEY=your_access_key
 ```
 
-## 🔄 Parallel Execution Details
+**Note:** `.env` file is automatically ignored by Git for security.
 
-### Local Parallel Execution
-Playwright runs tests with 2 workers by default:
-```javascript
-// From playwright.config.js
-workers: process.env.CI ? 1 : 2,
+## Test Execution Flow
+
+### Each Test Case
+
+1. Navigate to Amazon.com
+2. Search for product (iPhone 15 or Samsung Galaxy S24)
+3. Wait for results to load
+4. Extract first product details (name and price)
+5. Click on product to open details page
+6. Add product to cart
+7. Confirm action
+8. Print price to console
+9. Verify cart count
+
+### Expected Output
+
+```
+Navigating to Amazon.com...
+Successfully navigated to Amazon.com
+Searching for: iPhone 15
+Search results loaded for: iPhone 15
+Product: [Product Name]
+Price: [Price]
+Product added to cart
+Items in cart: [Count]
 ```
 
-This means Test Case 1 and Test Case 2 run **simultaneously**, reducing execution time by ~50%.
+## Parallel Execution
 
-### LambdaTest Parallel Execution
-The `lambdatest-runner.js` uses `Promise.all()` to run both tests in parallel:
-```javascript
-await Promise.all([
-  runTestOnLambdaTest('Test Case 1: iPhone', 'iPhone 15'),
-  runTestOnLambdaTest('Test Case 2: Galaxy', 'Samsung Galaxy S24')
-]);
+Both test cases run simultaneously using Playwright's native worker pool:
+
+```
+Test Case 1 (iPhone)   ═╗
+                       ╠═ ~40 seconds total (50% faster than sequential)
+Test Case 2 (Galaxy)   ═╝
 ```
 
-## 📈 Test Reports
+Sequential execution would take ~80 seconds. Parallel reduces it to ~40 seconds.
 
-After running tests, check the generated reports:
+## Error Handling
 
-### HTML Report
+- Explicit waits for all elements
+- Automatic retries on timeout
+- Screenshots captured on failure
+- Video recording for failed tests
+- Detailed error messages in console
+
+## Troubleshooting
+
+### Port Already in Use
+This project doesn't use ports. Restart terminal if error persists.
+
+### Playwright Browsers Not Installed
 ```bash
-# Generated in: html-report/index.html
-open html-report/index.html
+npx playwright install --with-deps
 ```
 
-### JSON Report
+### Tests Timeout
+Amazon has anti-bot protections. Wait a few moments and retry.
+
+### .env File Issues
+- Ensure `.env` file exists in project root
+- Verify credentials are correctly formatted
+- Check no extra whitespace in credentials
+
+### Element Not Found
+Amazon's UI changes frequently. Element selectors may need updating in `tests/helpers/amazonHelper.js`.
+
+## Test Reports
+
+After running tests:
+
+- **HTML Report:** Open `html-report/index.html` in browser
+- **JSON Report:** View `test-results.json` for machine-readable results
+- **JUnit Report:** Check `junit-results.xml` for CI/CD integration
+
+## npm Scripts
+
 ```bash
-# Generated in: test-results.json
-cat test-results.json
+npm run test              # Run all tests
+npm run test:parallel    # Run with parallel workers (default: 2)
+npm run test:local       # Run all tests
+npm run test:headed      # Run in headed mode
+npm run test:debug       # Debug mode with inspector
+npm run test:case1       # iPhone test only
+npm run test:case2       # Galaxy test only
+npm run test:chrome      # Chrome browser only
+npm run test:firefox     # Firefox browser only
+npm run test:webkit      # Safari browser only
+npm run test:lambdatest  # Run on LambdaTest Cloud
+npm install              # Install/update dependencies
 ```
 
-### JUnit XML Report
-```bash
-# Generated in: junit-results.xml
-# Useful for CI/CD integration
-```
+## Security
 
-## 🔧 Playwright Configuration
+- `.env` file is never committed to Git (see `.gitignore`)
+- Credentials stored in environment variables
+- Use GitHub Secrets for CI/CD environments
+- Access keys should be rotated regularly
 
-Key settings in `playwright.config.js`:
+## CI/CD Integration
 
-| Setting | Value | Purpose |
-|---------|-------|---------|
-| `fullyParallel` | true | Run all tests in parallel |
-| `workers` | 2 | Number of parallel workers |
-| `retries` | 0 | Retries on failure (2 in CI) |
-| `timeout` | 120000 | Test timeout (2 minutes) |
-| `trace` | on-first-retry | Collect traces for failed tests |
-| `screenshot` | only-on-failure | Capture screenshots on failure |
-| `video` | retain-on-failure | Record video on failure |
+GitHub Actions workflow is configured for automatic test execution on:
+- Push to main branch
+- Pull requests
+- Scheduled daily runs
 
-## 🐛 Troubleshooting
+Runs tests on multiple OS (Ubuntu, macOS, Windows) and Node versions (18.x, 20.x).
 
-### Issue: Tests timeout on Amazon
+## Browser Support
 
-**Solution:**
-- Amazon might be blocking automated traffic
-- Increase timeout in `playwright.config.js`:
-  ```javascript
-  timeout: 180000, // 3 minutes
-  ```
+- Chromium (Chrome/Edge equivalent)
+- Firefox
+- WebKit (Safari equivalent)
 
-### Issue: Credentials not working
+Tests can run on all browsers simultaneously or individually.
 
-**Solution:**
-- Verify `.env` file is in project root
-- Check credentials match exactly from LambdaTest dashboard
-- Ensure `.env` is NOT in `.gitignore` (it shouldn't be committed)
+## License
 
-### Issue: Playwright browsers not installed
+MIT License
 
-**Solution:**
-```bash
-npm run install
-# OR
-npx playwright install chromium
-```
+## Support
 
-### Issue: Port conflicts (if running multiple instances)
-
-**Solution:**
-- Tests use different ports automatically
-- No manual port configuration needed
-
-### Issue: Product not found or prices not displayed
-
-**Solution:**
-- Amazon's UI changes frequently
-- Update selectors in `tests/helpers/amazonHelper.js`
-- Use browser inspector to find new element selectors:
-  ```bash
-  npm run test:debug
-  ```
-
-## 🚀 CI/CD Integration
-
-### GitHub Actions Example
-
-Create `.github/workflows/test.yml`:
-
-```yaml
-name: Amazon Test Automation
-
-on: [push, pull_request]
-
-jobs:
-  test:
-    runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        node-version: [18.x, 20.x]
-
-    steps:
-      - uses: actions/checkout@v3
-      
-      - name: Use Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@v3
-        with:
-          node-version: ${{ matrix.node-version }}
-      
-      - name: Install dependencies
-        run: npm ci
-      
-      - name: Install Playwright browsers
-        run: npx playwright install --with-deps
-      
-      - name: Run tests
-        run: npm run test:parallel
-      
-      - name: Upload test report
-        if: always()
-        uses: actions/upload-artifact@v3
-        with:
-          name: test-report
-          path: html-report/
-```
-
-## 🎓 Learning Resources
-
-- [Playwright Documentation](https://playwright.dev/)
-- [Playwright Best Practices](https://playwright.dev/docs/best-practices)
-- [LambdaTest Playwright Guide](https://www.lambdatest.com/support/docs/playwright-testing/)
-- [Web Scraping Ethics](https://www.lawfareblog.com/web-scraping-legal-issues)
-
-## 📝 Best Practices
-
-1. **Always wait for elements** - Use explicit waits, not timeouts
-2. **Handle dynamic content** - Amazon's page is highly dynamic
-3. **Respect rate limits** - Add delays if running multiple tests
-4. **Use selectors wisely** - Prefer `[data-*]` attributes over CSS classes
-5. **Log important events** - Makes debugging easier
-6. **Clean up resources** - Close browsers and contexts properly
-
-## ⚠️ Legal Notice
-
-This project is for **educational purposes only**. 
-
-When automating web scraping:
-- ✅ Always check the website's `robots.txt` and Terms of Service
-- ✅ Use appropriate delays between requests
-- ✅ Respect the server's resources
-- ✅ Consider using official APIs when available
-- ❌ Do not overload servers with requests
-- ❌ Do not scrape personal or sensitive data
-
-Amazon's Terms of Service may restrict automated access. Use this for testing purposes only.
-
-## 🤝 Contributing
-
-Contributions are welcome! Please:
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit changes (`git commit -m 'Add amazing feature'`)
-4. Push to branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
-## 📄 License
-
-This project is licensed under the MIT License - see LICENSE file for details.
-
-## 🔗 Useful Links
-
-- [Amazon.com](https://www.amazon.com)
-- [Playwright Official](https://playwright.dev)
-- [LambdaTest](https://www.lambdatest.com)
-- [Node.js](https://nodejs.org)
-- [GitHub](https://github.com)
-
-## 📧 Support
-
-For issues or questions:
-1. Check existing [GitHub Issues](https://github.com/ryanfer123/amazon-test-automation/issues)
-2. Create a new issue with detailed description
-3. Include console output and error messages
-4. Attach screenshots if possible
-
-## 🎉 Success Checklist
-
-- [ ] Repository created on GitHub
-- [ ] All files cloned locally
-- [ ] Dependencies installed (`npm install`)
-- [ ] Browsers installed (`npm run install`)
-- [ ] `.env` file configured with LambdaTest credentials
-- [ ] Local tests run successfully (`npm run test:parallel`)
-- [ ] LambdaTest tests run successfully (`npm run test:lambdatest`)
-- [ ] HTML report generated and reviewed
-- [ ] README updated with your repository URL
+For issues or questions, please refer to:
+- Playwright Documentation: https://playwright.dev/docs/intro
+- LambdaTest Documentation: https://www.lambdatest.com/support/docs/playwright-testing/
 
 ---
 
-**Last Updated:** April 28, 2026  
-**Version:** 1.0.0  
-**Author:** ryanfer123
+**Assignment:** TestMu AI - Customer Engineering Intern Role
