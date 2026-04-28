@@ -8,7 +8,7 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
-  workers: process.env.CI ? 1 : 1,  // Use 1 worker to avoid Amazon rate-limiting
+  workers: process.env.CI ? 1 : 1,
   reporter: [
     ['html', { outputFolder: 'html-report' }],
     ['list'],
@@ -24,21 +24,18 @@ export default defineConfig({
     navigationTimeout: 30000,
   },
   projects: [
-    // Firefox is primary - most stable against Amazon anti-bot detection
     {
       name: 'firefox',
       use: { ...devices['Desktop Firefox'] },
     },
-    // Optional: Chromium (may timeout due to Amazon anti-bot)
-    // {
-    //   name: 'chromium',
-    //   use: { ...devices['Desktop Chrome'] },
-    // },
-    // WebKit disabled - use: npx playwright install webkit
-    // {
-    //   name: 'webkit',
-    //   use: { ...devices['Desktop Safari'] },
-    // },
+    {
+      name: 'chromium',
+      use: { ...devices['Desktop Chrome'] },
+    },
+    {
+      name: 'webkit',
+      use: { ...devices['Desktop Safari'] },
+    },
   ],
   webServer: undefined,
   timeout: 180000,

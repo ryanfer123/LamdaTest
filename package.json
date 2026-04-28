@@ -1,38 +1,30 @@
 {
   "name": "amazon-test-automation",
   "version": "1.0.0",
-  "description": "Automated test cases for Amazon.com using Playwright with parallel execution and LambdaTest Cloud integration",
+  "description": "Automated test suite for Amazon.com using Playwright with parallel execution",
   "main": "index.js",
   "type": "module",
   "scripts": {
     "test": "playwright test",
-    "test:local": "playwright test --config=playwright.config.js",
     "test:parallel": "playwright test --workers=2",
     "test:debug": "playwright test --debug",
     "test:headed": "playwright test --headed",
     "test:lambdatest": "node tests/lambdatest-runner.js",
-    "test:all": "concurrently \"npm run test:case1\" \"npm run test:case2\"",
     "test:case1": "playwright test tests/test1.spec.js",
     "test:case2": "playwright test tests/test2.spec.js",
     "test:chrome": "playwright test --project=chromium",
     "test:firefox": "playwright test --project=firefox",
-    "test:webkit": "playwright test --project=webkit",
-    "install": "playwright install"
+    "test:webkit": "playwright test --project=webkit"
   },
   "keywords": [
     "automation",
     "testing",
     "playwright",
-    "amazon",
-    "lambdatest",
-    "parallel-execution"
+    "amazon"
   ],
-  "author": "ryanfer123",
   "license": "MIT",
   "devDependencies": {
     "@playwright/test": "^1.40.1",
-    "dotenv": "^16.3.1",
-    "concurrently": "^8.2.2"
-  },
-  "dependencies": {}
+    "dotenv": "^16.3.1"
+  }
 }
