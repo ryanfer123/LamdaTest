@@ -38,7 +38,7 @@ export default defineConfig({
     },
   ],
   webServer: undefined,
-  timeout: 120000,
+  timeout: 180000,
   expect: {
     timeout: 10000,
   },

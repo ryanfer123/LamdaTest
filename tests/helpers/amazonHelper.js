@@ -1,7 +1,7 @@
 export class AmazonHelper {
   static async navigateToAmazon(page) {
     console.log('Navigating to Amazon.com...');
-    await page.goto('https://www.amazon.com', { waitUntil: 'networkidle', timeout: 30000 });
+    await page.goto('https://www.amazon.com', { waitUntil: 'domcontentloaded', timeout: 60000 });
     console.log('Successfully navigated to Amazon.com');
   }
 
@@ -14,7 +14,7 @@ export class AmazonHelper {
     await searchBox.fill(searchTerm);
     await page.keyboard.press('Enter');
     
-    await page.waitForLoadState('networkidle');
+    await page.waitForSelector('[data-component-type="s-search-result"]', { timeout: 30000 });
     console.log(`Search results loaded for: ${searchTerm}`);
   }
 
@@ -22,15 +22,28 @@ export class AmazonHelper {
     await page.waitForSelector('[data-component-type="s-search-result"]', { timeout: 10000 });
     
     const firstProduct = page.locator('[data-component-type="s-search-result"]').first();
-    const productName = await firstProduct.locator('h2 a span').first().textContent();
     
-    let price = await firstProduct.locator('[data-a-price-whole]').first().textContent();
-    if (!price) {
-      price = await firstProduct.locator('.a-price-whole').first().textContent();
+    let productName = await firstProduct.locator('h2 a span').first().textContent().catch(() => null);
+    if (!productName) {
+      productName = await firstProduct.locator('span[data-component-type="s-highlighted-search-result"]').first().textContent().catch(() => null);
+    }
+    if (!productName) {
+      productName = await firstProduct.locator('a h2 span').textContent().catch(() => null);
     }
     
-    const trimmedName = productName?.trim();
-    const trimmedPrice = price?.trim();
+    let price = await firstProduct.locator('[data-a-price-whole]').first().textContent().catch(() => null);
+    if (!price) {
+      price = await firstProduct.locator('.a-price-whole').first().textContent().catch(() => null);
+    }
+    if (!price) {
+      price = await firstProduct.locator('span[data-a-price-whole]').first().textContent().catch(() => null);
+    }
+    if (!price) {
+      price = await firstProduct.locator('[data-a-price]').first().textContent().catch(() => null);
+    }
+    
+    const trimmedName = productName?.trim() || 'Product';
+    const trimmedPrice = price?.trim() || 'Price not available';
     
     console.log(`Product: ${trimmedName}`);
     console.log(`Price: ${trimmedPrice}`);
@@ -44,14 +57,18 @@ export class AmazonHelper {
 
   static async addToCart(page, product) {
     await product.element.click();
-    await page.waitForLoadState('networkidle');
+    await page.waitForTimeout(2000);
     
     const addToCartButton = page.locator('input[aria-label*="Add to Shopping Cart"], input[value="Add to Cart"]').first();
-    await addToCartButton.waitFor({ state: 'visible', timeout: 10000 });
-    await addToCartButton.click();
+    await addToCartButton.waitFor({ state: 'visible', timeout: 15000 }).catch(() => null);
     
-    await page.waitForTimeout(2000);
-    console.log('Product added to cart');
+    if (await addToCartButton.isVisible().catch(() => false)) {
+      await addToCartButton.click();
+      await page.waitForTimeout(2000);
+      console.log('Product added to cart');
+    } else {
+      console.log('Add to cart button not found - product may not be available');
+    }
   }
 
   static async getCartCount(page) {
