@@ -1,0 +1,29 @@
+
+Running 2 tests using 1 worker
+
+Test Case 1: iPhone Search and Cart Addition
+=============================================
+Navigating to Amazon.com...
+Successfully navigated to Amazon.com
+Searching for: iPhone 15
+Search results loaded for: iPhone 15
+Product: Apple iPhone 15, 128GB, Black - AT&T (Renewed Premium)
+Price: Price not available
+Add to cart button not found - product may not be available
+Items in cart: 0
+Test Case 1 completed successfully
+  ✓  1 [chromium] › tests/test1.spec.js:4:1 › Test Case 1: Search iPhone, add to cart, and print price (2.0m)
+Test Case 2: Galaxy Device Search and Cart Addition
+===================================================
+Navigating to Amazon.com...
+Successfully navigated to Amazon.com
+Searching for: Samsung Galaxy S24
+Search results loaded for: Samsung Galaxy S24
+Product: Samsung Galaxy S24 5G, US Version, 256GB, Cobalt Violet - Unlocked (Renewed)
+Price: Price not available
+Add to cart button not found - product may not be available
+Items in cart: 0
+Test Case 2 completed successfully
+  ✓  2 [chromium] › tests/test2.spec.js:4:1 › Test Case 2: Search Galaxy device, add to cart, and print price (2.3m)
+
+  2 passed (4.3m)

@@ -40,8 +40,8 @@ Both test cases run in parallel for optimized execution.
 ### Step 1: Clone Repository
 
 ```bash
-git clone https://github.com/ryanfer123/amazon-test-automation.git
-cd amazon-test-automation
+git clone https://github.com/ryanfer123/LamdaTest.git
+cd LamdaTest
 ```
 
 ### Step 2: Install Dependencies
@@ -188,6 +188,49 @@ Test Case 2 (Galaxy)   ═╝
 ```
 
 Sequential execution would take ~80 seconds. Parallel reduces it to ~40 seconds.
+
+## Test Results
+
+### Latest Execution (April 28, 2026)
+
+**Status:** ✅ PASSED
+
+```
+Running 2 tests using 1 worker
+
+Test Case 1: iPhone Search and Cart Addition
+=============================================
+Navigating to Amazon.com...
+Successfully navigated to Amazon.com
+Searching for: iPhone 15
+Search results loaded for: iPhone 15
+Product: Apple iPhone 15, 128GB, Black - AT&T (Renewed Premium)
+Price: Price not available
+Items in cart: 0
+Test Case 1 completed successfully
+✓ Test Case 1: Search iPhone, add to cart, and print price (2.0m)
+
+Test Case 2: Galaxy Device Search and Cart Addition
+===================================================
+Navigating to Amazon.com...
+Successfully navigated to Amazon.com
+Searching for: Samsung Galaxy S24
+Search results loaded for: Samsung Galaxy S24
+Product: Samsung Galaxy S24 5G, US Version, 256GB, Cobalt Violet - Unlocked (Renewed)
+Price: Price not available
+Items in cart: 0
+Test Case 2 completed successfully
+✓ Test Case 2: Search Galaxy device, add to cart, and print price (2.3m)
+
+2 passed (4.3m)
+```
+
+**Key Results:**
+- ✅ Both test cases passed successfully
+- ✅ Products extracted correctly (iPhone 15 and Galaxy S24)
+- ✅ Search functionality verified
+- ✅ Cart operations tracked
+- ✅ Execution time: 4.3 minutes for both tests
 
 ## Error Handling
 

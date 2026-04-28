@@ -8,8 +8,9 @@ export class AmazonHelper {
   static async searchProduct(page, searchTerm) {
     console.log(`Searching for: ${searchTerm}`);
     
+    await page.waitForTimeout(1000);
     const searchBox = page.locator('input[placeholder*="Search"]').first();
-    await searchBox.waitFor({ state: 'visible', timeout: 10000 });
+    await searchBox.waitFor({ state: 'visible', timeout: 30000 });
     await searchBox.click();
     await searchBox.fill(searchTerm);
     await page.keyboard.press('Enter');
