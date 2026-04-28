@@ -261,21 +261,11 @@ Runs tests on multiple OS (Ubuntu, macOS, Windows) and Node versions (18.x, 20.x
 
 ## Browser Support
 
-- Chromium (Chrome/Edge equivalent)
+- Chromium 
 - Firefox
-- WebKit (Safari equivalent)
+- WebKit (Safari)
 
 Tests can run on all browsers simultaneously or individually.
-
-## License
-
-MIT License
-
-## Support
-
-For issues or questions, please refer to:
-- Playwright Documentation: https://playwright.dev/docs/intro
-- LambdaTest Documentation: https://www.lambdatest.com/support/docs/playwright-testing/
 
 ---
 
