@@ -1,0 +1,47 @@
+# Dependencies
+node_modules/
+package-lock.json
+yarn.lock
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Test results and reports
+test-results/
+test-results.json
+junit-results.xml
+html-report/
+.nyc_output/
+coverage/
+
+# Playwright browsers
+browsers/
+/ms-playwright/
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+*.log
+
+# Build artifacts
+dist/
+build/
+
+# Temporary files
+*.tmp
+.tmp/
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Playwright artifacts
+artifacts/
+videos/
+screenshots/
