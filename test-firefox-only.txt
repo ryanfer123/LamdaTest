@@ -1,0 +1,88 @@
+
+> amazon-test-automation@1.0.0 test:firefox
+> playwright test --project=firefox
+
+
+Running 2 tests using 2 workers
+
+Test Case 1: iPhone Search and Cart Addition
+=============================================
+Navigating to Amazon.com...
+Test Case 2: Galaxy Device Search and Cart Addition
+===================================================
+Navigating to Amazon.com...
+Successfully navigated to Amazon.com
+Searching for: Samsung Galaxy S24
+Successfully navigated to Amazon.com
+Searching for: iPhone 15
+  ✘  2 [firefox] › tests/test2.spec.js:4:1 › Test Case 2: Search Galaxy device, add to cart, and print price (46.0s)
+  ✘  1 [firefox] › tests/test1.spec.js:4:1 › Test Case 1: Search iPhone, add to cart, and print price (46.9s)
+
+
+  1) [firefox] › tests/test1.spec.js:4:1 › Test Case 1: Search iPhone, add to cart, and print price 
+
+    TimeoutError: locator.waitFor: Timeout 30000ms exceeded.
+    Call log:
+    [2m  - waiting for locator('input[placeholder*="Search"]').first() to be visible[22m
+    [2m    - waiting for" https://www.amazon.com/" navigation to finish...[22m
+    [2m    - navigated to "https://www.amazon.com/"[22m
+
+
+       at helpers/amazonHelper.js:13
+
+      11 |     await page.waitForTimeout(1000);
+      12 |     const searchBox = page.locator('input[placeholder*="Search"]').first();
+    > 13 |     await searchBox.waitFor({ state: 'visible', timeout: 30000 });
+         |                     ^
+      14 |     await searchBox.click();
+      15 |     await searchBox.fill(searchTerm);
+      16 |     await page.keyboard.press('Enter');
+        at Function.searchProduct (/Volumes/Seagate/LamdaTest/tests/helpers/amazonHelper.js:13:21)
+        at Function.searchAndAddToCart (/Volumes/Seagate/LamdaTest/tests/helpers/amazonHelper.js:86:5)
+        at /Volumes/Seagate/LamdaTest/tests/test1.spec.js:8:19
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/test1-Test-Case-1-Search-iPhone-add-to-cart-and-print-price-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/test1-Test-Case-1-Search-iPhone-add-to-cart-and-print-price-firefox/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/test1-Test-Case-1-Search-iPhone-add-to-cart-and-print-price-firefox/error-context.md
+
+  2) [firefox] › tests/test2.spec.js:4:1 › Test Case 2: Search Galaxy device, add to cart, and print price 
+
+    TimeoutError: locator.waitFor: Timeout 30000ms exceeded.
+    Call log:
+    [2m  - waiting for locator('input[placeholder*="Search"]').first() to be visible[22m
+    [2m    - waiting for navigation to finish...[22m
+    [2m    - navigated to "https://www.amazon.com/"[22m
+
+
+       at helpers/amazonHelper.js:13
+
+      11 |     await page.waitForTimeout(1000);
+      12 |     const searchBox = page.locator('input[placeholder*="Search"]').first();
+    > 13 |     await searchBox.waitFor({ state: 'visible', timeout: 30000 });
+         |                     ^
+      14 |     await searchBox.click();
+      15 |     await searchBox.fill(searchTerm);
+      16 |     await page.keyboard.press('Enter');
+        at Function.searchProduct (/Volumes/Seagate/LamdaTest/tests/helpers/amazonHelper.js:13:21)
+        at Function.searchAndAddToCart (/Volumes/Seagate/LamdaTest/tests/helpers/amazonHelper.js:86:5)
+        at /Volumes/Seagate/LamdaTest/tests/test2.spec.js:8:19
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/test2-Test-Case-2-Search-G-bd2fa-add-to-cart-and-print-price-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/test2-Test-Case-2-Search-G-bd2fa-add-to-cart-and-print-price-firefox/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/test2-Test-Case-2-Search-G-bd2fa-add-to-cart-and-print-price-firefox/error-context.md
+
+  2 failed
+    [firefox] › tests/test1.spec.js:4:1 › Test Case 1: Search iPhone, add to cart, and print price ─
+    [firefox] › tests/test2.spec.js:4:1 › Test Case 2: Search Galaxy device, add to cart, and print price 

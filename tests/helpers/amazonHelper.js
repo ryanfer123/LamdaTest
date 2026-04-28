@@ -1,17 +1,29 @@
 export class AmazonHelper {
   static async navigateToAmazon(page) {
     console.log('Navigating to Amazon.com...');
+    // Increase delay to avoid Amazon rate-limiting
+    await page.waitForTimeout(2000);
     await page.goto('https://www.amazon.com', { waitUntil: 'domcontentloaded', timeout: 60000 });
+    // Additional wait for JavaScript to render
+    await page.waitForTimeout(3000);
     console.log('Successfully navigated to Amazon.com');
   }
 
   static async searchProduct(page, searchTerm) {
     console.log(`Searching for: ${searchTerm}`);
     
-    await page.waitForTimeout(1000);
+    // Wait for page stability before searching
+    await page.waitForTimeout(2000);
+    
+    // Try to find search box with extended timeout
     const searchBox = page.locator('input[placeholder*="Search"]').first();
-    await searchBox.waitFor({ state: 'visible', timeout: 30000 });
+    await searchBox.waitFor({ state: 'visible', timeout: 60000 });
+    
+    // Add delay before interaction
+    await page.waitForTimeout(1000);
     await searchBox.click();
+    await page.waitForTimeout(500);
+    
     await searchBox.fill(searchTerm);
     await page.keyboard.press('Enter');
     
