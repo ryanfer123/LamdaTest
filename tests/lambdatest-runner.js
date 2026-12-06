@@ -4,7 +4,7 @@
  */
 
 import { chromium } from 'playwright';
-import { AmazonHelper } from './helpers/amazonHelper.js';
+import { AmazonHelper, phones } from './helpers/amazonHelper.js';
 import dotenv from 'dotenv';
 
 dotenv.config();
@@ -21,7 +21,7 @@ const capabilities = {
   }
 };
 
-async function runTestOnLambdaTest(testName, searchTerm) {
+async function runTestOnLambdaTest(testName, phone) {
   let browser;
   try {
     console.log(`\n${'='.repeat(60)}`);
@@ -50,7 +50,7 @@ async function runTestOnLambdaTest(testName, searchTerm) {
     console.log(`✓ Connected to LambdaTest Cloud`);
     
     // Run test
-    await AmazonHelper.searchAndAddToCart(page, searchTerm);
+    await AmazonHelper.searchAndAddToCart(page, phone);
     
     // Mark test as passed
     await page.evaluate(() => {
@@ -81,8 +81,8 @@ async function runAllTests() {
     
     // Run tests in parallel
     await Promise.all([
-      runTestOnLambdaTest('Test Case 1: iPhone', 'iPhone 15'),
-      runTestOnLambdaTest('Test Case 2: Galaxy', 'Samsung Galaxy S24')
+      runTestOnLambdaTest('Test Case 1: iPhone', phones.iphone),
+      runTestOnLambdaTest('Test Case 2: Galaxy', phones.galaxy)
     ]);
     
     console.log('\n' + '='.repeat(60));
