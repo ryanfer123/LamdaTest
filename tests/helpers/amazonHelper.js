@@ -1,101 +1,61 @@
+import { expect } from '@playwright/test';
+
+// Require the base phone model followed by typical listing delimiters or
+// attributes. Storage also distinguishes phone listings from many accessories.
+const accessory = /\b(?:case|screen protector|charging cable|wallet case|protective cover)\b/i;
+export const phones = {
+  iphone: {
+    searchTerm: 'iPhone 15',
+    title: /^(?:Apple\s+)?iPhone\s+15(?=\s*,|\s*[-–—]|\s*\(|\s+\d+\s*(?:GB|TB)\b).*\b\d+\s*(?:GB|TB)\b/i,
+  },
+  galaxy: {
+    searchTerm: 'Samsung Galaxy S24',
+    title: /^(?:Samsung\s+)?Galaxy\s+S24(?:\s+5G)?(?=\s*,|\s*[-–—]|\s*\(|\s+\d+\s*(?:GB|TB)\b).*\b\d+\s*(?:GB|TB)\b/i,
+  },
+};
+
 export class AmazonHelper {
-  static async navigateToAmazon(page) {
-    console.log('Navigating to Amazon.com...');
-    await page.waitForTimeout(2000);
-    await page.goto('https://www.amazon.com', { waitUntil: 'domcontentloaded', timeout: 60000 });
-    await page.waitForTimeout(3000);
-    console.log('Successfully navigated to Amazon.com');
-  }
+  static async searchAndAddToCart(page, { searchTerm, title }, {
+    origin = 'https://www.amazon.com',
+    timeout = 15_000,
+  } = {}) {
+    await page.goto(origin, { waitUntil: 'domcontentloaded' });
+    const search = page.getByRole('searchbox').or(page.getByPlaceholder(/search amazon/i)).first();
+    await search.fill(searchTerm, { timeout });
+    await search.press('Enter', { timeout });
 
-  static async searchProduct(page, searchTerm) {
-    console.log(`Searching for: ${searchTerm}`);
-    await page.waitForTimeout(2000);
-    
-    const searchBox = page.locator('input[placeholder*="Search"]').first();
-    await searchBox.waitFor({ state: 'visible', timeout: 60000 });
-    
-    await page.waitForTimeout(1000);
-    await searchBox.click();
-    await page.waitForTimeout(500);
-    
-    await searchBox.fill(searchTerm);
-    await page.keyboard.press('Enter');
-    
-    await page.waitForSelector('[data-component-type="s-search-result"]', { timeout: 30000 });
-    console.log(`Search results loaded for: ${searchTerm}`);
-  }
+    const heading = page.getByRole('heading', { level: 2, name: title });
+    const result = page.locator('[data-component-type="s-search-result"][data-asin]')
+      .filter({ has: heading, hasNot: page.getByRole('heading', { level: 2, name: accessory }) }).first();
+    await expect(result, `Expected search result for ${searchTerm}`).toBeVisible({ timeout });
+    const name = (await result.getByRole('heading', { level: 2, name: title }).first().innerText()).trim();
 
-  static async getFirstProduct(page) {
-    await page.waitForSelector('[data-component-type="s-search-result"]', { timeout: 10000 });
-    
-    const firstProduct = page.locator('[data-component-type="s-search-result"]').first();
-    
-    let productName = await firstProduct.locator('h2 a span').first().textContent().catch(() => null);
-    if (!productName) {
-      productName = await firstProduct.locator('span[data-component-type="s-highlighted-search-result"]').first().textContent().catch(() => null);
-    }
-    if (!productName) {
-      productName = await firstProduct.locator('a h2 span').textContent().catch(() => null);
-    }
-    
-    let price = await firstProduct.locator('[data-a-price-whole]').first().textContent().catch(() => null);
-    if (!price) {
-      price = await firstProduct.locator('.a-price-whole').first().textContent().catch(() => null);
-    }
-    if (!price) {
-      price = await firstProduct.locator('span[data-a-price-whole]').first().textContent().catch(() => null);
-    }
-    if (!price) {
-      price = await firstProduct.locator('[data-a-price]').first().textContent().catch(() => null);
-    }
-    
-    const trimmedName = productName?.trim() || 'Product';
-    const trimmedPrice = price?.trim() || 'Price not available';
-    
-    console.log(`Product: ${trimmedName}`);
-    console.log(`Price: ${trimmedPrice}`);
-    
-    return {
-      name: trimmedName,
-      price: trimmedPrice,
-      element: firstProduct
-    };
-  }
+    const asin = await result.getAttribute('data-asin');
+    expect(asin, `Expected an ASIN for ${name}`).toMatch(/^[A-Z0-9]{10}$/);
+    const priceText = result.locator('.a-price .a-offscreen').first();
+    const usd = /^\$\s*(?:\d{1,3}(?:,\d{3})+|\d+)\.\d{2}$/;
+    await expect(priceText, `Expected a USD price for ${name}`).toHaveText(usd, { timeout });
+    const price = (await priceText.textContent()).trim();
+    expect(Number(price.replace(/[$,\s]/g, '')), `Expected a positive price for ${name}`)
+      .toBeGreaterThan(0);
 
-  static async addToCart(page, product) {
-    await product.element.click();
-    await page.waitForTimeout(2000);
-    
-    const addToCartButton = page.locator('input[aria-label*="Add to Shopping Cart"], input[value="Add to Cart"]').first();
-    await addToCartButton.waitFor({ state: 'visible', timeout: 15000 }).catch(() => null);
-    
-    if (await addToCartButton.isVisible().catch(() => false)) {
-      await addToCartButton.click();
-      await page.waitForTimeout(2000);
-      console.log('Product added to cart');
-    } else {
-      console.log('Add to cart button not found - product may not be available');
-    }
-  }
+    await result.locator(`a[href*="/dp/${asin}"], a[href*="/gp/product/${asin}"]`)
+      .first().click({ timeout });
+    const addButton = page.locator('#add-to-cart-button')
+      .or(page.getByRole('button', { name: /^add to (?:shopping )?cart$/i })).first();
+    await expect(addButton, `Expected Add to Cart for ${name}`).toBeVisible({ timeout });
+    // Wait for a post-add state before opening the cart. A persistent header
+    // link alone is not evidence that the add request has completed.
+    await addButton.click({ timeout });
+    const activeCart = page.locator('#sc-active-cart');
+    const cartConfirmation = page.getByText(/^added to (?:shopping )?cart$/i)
+      .or(page.locator('#sw-gtc, #attach-sidesheet-view-cart-button'));
+    await expect(activeCart.or(cartConfirmation).and(page.locator(':visible')).first(),
+      `Expected an add-to-cart confirmation for ${name}`).toBeVisible({ timeout });
+    if (!await activeCart.isVisible()) await page.locator('#nav-cart').click({ timeout });
 
-  static async getCartCount(page) {
-    try {
-      const cartCount = await page.locator('#nav-cart-count').textContent();
-      return cartCount;
-    } catch (error) {
-      return '0';
-    }
-  }
-
-  static async searchAndAddToCart(page, searchTerm) {
-    await this.navigateToAmazon(page);
-    await this.searchProduct(page, searchTerm);
-    const product = await this.getFirstProduct(page);
-    await this.addToCart(page, product);
-    
-    const cartCount = await this.getCartCount(page);
-    console.log(`Items in cart: ${cartCount}`);
-    
-    return product;
+    const cartItem = activeCart.locator(`[data-asin="${asin}"]`).first();
+    await expect(cartItem, `Expected cart to contain ${name} (ASIN ${asin})`).toBeVisible({ timeout });
+    return { name, price, asin };
   }
 }

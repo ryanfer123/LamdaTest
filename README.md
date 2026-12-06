@@ -33,6 +33,14 @@ npx playwright install
 
 ## Running Tests
 
+Run the cart regression suite without contacting Amazon:
+
+```bash
+npm run test:offline
+```
+
+The general browser commands below also include the live Amazon scenarios. They do not check out or place orders.
+
 ```bash
 # Parallel execution
 npm run test:parallel
@@ -53,6 +61,7 @@ npm run test:headed
 
 ```
 tests/
+  ├── cart-regression.spec.js
   ├── test1.spec.js
   ├── test2.spec.js
   └── helpers/
@@ -66,7 +75,7 @@ package.json
 
 ### Playwright Settings
 
-- Workers: 2 (adjustable for parallel execution)
+- Workers: 1 by default (including CI configuration); `npm run test:parallel` explicitly uses 2.
 - Timeout: 180 seconds
 - Browsers: Firefox (primary), Chromium, WebKit
 - Screenshots: On failure
@@ -81,21 +90,9 @@ LAMBDATEST_USERNAME=your_username
 LAMBDATEST_ACCESS_KEY=your_access_key
 ```
 
-## Test Results
+## What the cart tests verify
 
-**Status:** ✅ All tests passed
-
-```
-Test 1: iPhone 15 search
-✓ Product: Apple iPhone 14, 128GB, Midnight - Unlocked (Renewed)
-✓ Execution: 2.1m
-
-Test 2: Galaxy S24 search
-✓ Product: Samsung Galaxy S24 5G, US Version, 256GB, Cobalt Violet - Unlocked (Renewed)
-✓ Execution: 2.1m
-
-Total: 2 passed (4.2m)
-```
+Both phone scenarios require a matching base model, a positive USD price, and the same product ID in the cart. An alternate model, placeholder price, or an empty or unrelated cart fails the test. The offline suite covers both success paths and those failure cases using deterministic pages, not Amazon.
 
 ## Reports
 
@@ -131,7 +128,8 @@ Amazon may rate-limit automated requests. Wait between runs or run with single w
 ## npm Scripts
 
 ```bash
-npm run test              # Run all tests
+npm run test             # Run all tests (includes live Amazon scenarios)
+npm run test:offline     # Cart regressions, no Amazon connection
 npm run test:parallel    # Parallel execution
 npm run test:firefox     # Firefox only
 npm run test:chrome      # Chrome/Chromium

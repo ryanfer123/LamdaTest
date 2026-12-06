@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "test": "playwright test",
+    "test:offline": "playwright test tests/cart-regression.spec.js",
     "test:parallel": "playwright test --workers=2",
     "test:debug": "playwright test --debug",
     "test:headed": "playwright test --headed",
